@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Start the API server and ingest loop in the background."""
 
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -35,7 +36,9 @@ def main() -> None:
             "digital_persona.api:create_app",
             "--factory",
             "--host",
-            "0.0.0.0",
+            # Loopback by default. The devcontainer sets API_HOST=0.0.0.0 inside the
+            # container and publishes the port on the host's loopback only.
+            os.getenv("API_HOST", "127.0.0.1"),
             "--port",
             "8000",
         ],
