@@ -38,7 +38,7 @@ def setup(app: FastAPI) -> None:
             run_once()
             await asyncio.sleep(POLL_INTERVAL)
 
-    app.add_event_handler("startup", lambda: asyncio.create_task(_loop()))
+    app.router.add_event_handler("startup", lambda: asyncio.create_task(_loop()))
 
 
 def _load_state() -> dict:
