@@ -5,7 +5,7 @@
   "postStartCommand": "[ -f .devcontainer/.env ] && set -a && . .devcontainer/.env && set +a; nohup ~/.local/bin/poetry run python scripts/start-services.py >/tmp/services.log 2>&1 &",
   "forwardPorts": [8000],
   "runArgs": [
-    "-p", "8000:8000",
+    "-p", "127.0.0.1:8000:8000",
     "--add-host", "host.docker.internal:host-gateway"
   ],
   "portsAttributes": {
@@ -23,6 +23,9 @@
         "mechatroner.rainbow-csv"
       ]
     }
+  },
+  "containerEnv": {
+    "API_HOST": "0.0.0.0"
   },
   "remoteEnv": {
     "OLLAMA_HOST": "http://host.docker.internal:11434"
